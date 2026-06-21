@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-primary-50 text-slate-900 font-sans antialiased;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* ─── Buttons ─────────────────────────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-primary-700 hover:bg-primary-800 active:bg-primary-900
+           text-white text-sm font-medium px-4 py-2 rounded-lg
+           transition-all duration-200 cursor-pointer
+           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 bg-white hover:bg-slate-50 active:bg-slate-100
+           text-slate-700 text-sm font-medium px-4 py-2 rounded-lg border border-slate-200
+           transition-all duration-200 cursor-pointer
+           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  }
+  .btn-danger {
+    @apply inline-flex items-center gap-1.5 bg-red-500 hover:bg-red-600 active:bg-red-700
+           text-white text-xs font-medium px-3 py-1.5 rounded-md
+           transition-all duration-200 cursor-pointer
+           focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-1;
+  }
+  .btn-success {
+    @apply inline-flex items-center gap-1.5 bg-emerald-500 hover:bg-emerald-600
+           text-white text-xs font-medium px-3 py-1.5 rounded-md
+           transition-all duration-200 cursor-pointer
+           focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-1;
+  }
+
+  /* ─── Cards, Inputs, Table ────────────────────────────────────────────── */
+  .card {
+    @apply bg-white rounded-xl border border-slate-100 p-6 shadow-card;
+  }
+  .input {
+    @apply w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-white
+           placeholder-slate-400 transition-shadow duration-200
+           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent;
+  }
+  .table-th {
+    @apply px-4 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider
+           whitespace-nowrap;
+  }
+  .table-td {
+    @apply px-4 py-3 text-sm text-slate-700;
+  }
+
+  /* ─── Badges ──────────────────────────────────────────────────────────── */
+  .badge         { @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium; }
+  .badge-purple  { @apply badge bg-primary-100 text-primary-700; }
+  .badge-blue    { @apply badge bg-blue-100 text-blue-700; }
+  .badge-green   { @apply badge bg-emerald-100 text-emerald-700; }
+  .badge-red     { @apply badge bg-red-100 text-red-700; }
+  .badge-orange  { @apply badge bg-orange-100 text-orange-700; }
+  .badge-gray    { @apply badge bg-slate-100 text-slate-600; }
+
+  /* ─── Page container (responsive padding) ─────────────────────────────── */
+  .page-container {
+    @apply p-4 sm:p-6 lg:p-8;
+  }
+}
+
+@layer utilities {
+  /* ─── Modal animation ─────────────────────────────────────────────────── */
+  .modal-enter {
+    animation: modalIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.96) translateY(-6px); }
+    to   { opacity: 1; transform: scale(1)    translateY(0); }
+  }
+
+  /* ─── Sidebar ─────────────────────────────────────────────────────────── */
+  .sidebar-glow {
+    box-shadow: inset -1px 0 0 0 rgba(255,255,255,0.06);
+  }
+
+  /* ─── Sidebar slide transition ────────────────────────────────────────── */
+  .sidebar-slide {
+    transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
